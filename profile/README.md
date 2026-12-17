@@ -23,7 +23,7 @@
 
 ## 저장소
 
-<a href="https://github.com/refactory-lgcns6th/test-repo"><img src="/profile/assets/repo_test-repo.png" alt="test-repo" width="49.4%"></a> <a href="https://github.com/refactory-lgcns6th/VenFit_Backend"><img src="/profile/assets/repo_VenFit_Backend.png" alt="VenFit_Backend" width="49.4%"></a> <a href="https://github.com/refactory-lgcns6th/CENTRAL"><img src="/profile/assets/repo_CENTRAL.png" alt="CENTRAL" width="32.6%"></a> <a href="https://github.com/refactory-lgcns6th/INFRA-CUSTOMER"><img src="/profile/assets/repo_INFRA-CUSTOMER.png" alt="INFRA-CUSTOMER" width="32.6%"></a> <a href="https://github.com/refactory-lgcns6th/INFRA-CENTRAL"><img src="/profile/assets/repo_INFRA-CENTRAL.png" alt="INFRA-CENTRAL" width="32.6%"></a>
+<a href="https://github.com/refactory-lgcns6th/venfit-mock-erp"><img src="/profile/assets/repo_venfit-mock-erp.png" alt="venfit-mock-erp" width="49.4%"></a> <a href="https://github.com/refactory-lgcns6th/venfit-backend"><img src="/profile/assets/repo_venfit-backend.png" alt="venfit-backend" width="49.4%"></a> <a href="https://github.com/refactory-lgcns6th/venfit-central"><img src="/profile/assets/repo_venfit-central.png" alt="venfit-central" width="32.6%"></a> <a href="https://github.com/refactory-lgcns6th/venfit-infra-customer"><img src="/profile/assets/repo_venfit-infra-customer.png" alt="venfit-infra-customer" width="32.6%"></a> <a href="https://github.com/refactory-lgcns6th/venfit-infra-central"><img src="/profile/assets/repo_venfit-infra-central.png" alt="venfit-infra-central" width="32.6%"></a>
 
 <br>
 
