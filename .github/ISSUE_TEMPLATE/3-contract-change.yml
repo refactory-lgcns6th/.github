@@ -1,6 +1,6 @@
 name: 계약 변경
 description: 다른 영역(서비스)과 주고받는 API, 이벤트·메시지, DB 스키마, 공통 설정을 바꾸고 싶을 때
-title: "docs : 계약 변경 - 무엇을 바꾸나"
+title: "docs : [영역] 계약 변경 - 무엇을 바꾸나"
 labels: [documentation]
 body:
   - type: markdown
