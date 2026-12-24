@@ -1,0 +1,52 @@
+# 레포들이 함께 쓰는 PR 보안 검사. 각 레포는 아래처럼 불러 씀:
+#   jobs:
+#     security:
+#       uses: refactory-lgcns6th/.github/.github/workflows/security.yml@main
+# PR에서 새로 생긴 것만 봄(기존 코드의 지적은 막지 않음).
+name: security
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  SEMGREP_VERSION: 1.190.0
+
+jobs:
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 비밀 값 유출 검사(PR 커밋만)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks git --log-opts="${BASE_SHA}..HEAD" --redact --no-banner --exit-code 1 .
+
+  semgrep:
+    name: semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 보안 패턴 검사(PR에서 새로 생긴 지적만)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python -m pip install --quiet "semgrep==${SEMGREP_VERSION}"
+          semgrep scan --config p/default --metrics=off --error --baseline-commit "$BASE_SHA"
