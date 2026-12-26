@@ -31,7 +31,7 @@ body:
     id: actual
     attributes:
       label: 실제 결과
-      description: 화면 캡처, 에러 메시지 원문, 응답 JSON을 붙임.
+      description: 화면 캡처, 에러 메시지 원문, 응답 JSON을 붙임. 원문은 코드 블록(```)으로 감쌈.
     validations:
       required: true
   - type: dropdown
