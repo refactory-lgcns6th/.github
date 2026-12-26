@@ -1,0 +1,12 @@
+name: 말투·이슈 형식 확인
+description: PR 본문과 연결된 이슈의 형식, 명사형 문장, 길이를 확인함. pull_request 이벤트에서만 씀
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BODY: ${{ github.event.pull_request.body }}
+        CREATED_AT: ${{ github.event.pull_request.created_at }}
+        REPO: ${{ github.repository }}
+        GH_TOKEN: ${{ github.token }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"

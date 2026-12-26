@@ -7,7 +7,7 @@ body:
     id: where
     attributes:
       label: 어디서
-      description: 화면 이름, API 경로, 서비스 이름 중 해당하는 것을 적는다.
+      description: 화면 이름, API 경로, 서비스 이름 중 해당하는 것을 적음.
       placeholder: "POST /api/..."
     validations:
       required: true
@@ -31,7 +31,7 @@ body:
     id: actual
     attributes:
       label: 실제 결과
-      description: 화면 캡처, 에러 메시지 원문, 응답 JSON을 붙인다.
+      description: 화면 캡처, 에러 메시지 원문, 응답 JSON을 붙임.
     validations:
       required: true
   - type: dropdown
