@@ -29,7 +29,7 @@
 
 ## 기술 스택
 
-<img src="/profile/assets/stack.png" alt="React, Spring Boot, Python·LangGraph·LangChain, Amazon Bedrock, PostgreSQL+pgvector, Redis, AWS·EKS·Terraform, GitHub·CodeRabbit" width="100%">
+<img src="/profile/assets/stack.png" alt="React, Spring Boot, Python·LangGraph·LangChain, Amazon Bedrock, PostgreSQL+pgvector, Redis, AWS·EKS·Terraform, GitHub" width="100%">
 
 <br>
 
