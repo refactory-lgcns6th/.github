@@ -1,4 +1,4 @@
-"""PR 본문과 연결된 이슈의 형식·말투·길이를 확인함. 시험: python3 check.py --test"""
+"""연결된 이슈의 형식은 막고, PR 본문과 이슈의 말투·길이는 경고만 함. 시험: python3 check.py --test"""
 
 import json
 import os
@@ -50,7 +50,7 @@ def report(name, created_at, body, problems=()):
     for text in problems:
         print(f"::{level}::{name}: {text}")
     for text in bad[:10]:
-        print(f"::{level}::{name}: 명사형(~함, ~음, 명사)으로 끝내세요: {text[-60:]}")
+        print(f"::warning::{name}: 명사형(~함, ~음, 명사)으로 끝내세요: {text[-60:]}")
     if bad:
         print(f"{name}: 에러 원문이나 화면 문구는 코드 블록이나 따옴표로 감싸면 검사하지 않습니다.")
     if len(bad) > 10:
@@ -59,9 +59,9 @@ def report(name, created_at, body, problems=()):
         print(f"::warning::{name}: 문장이 깁니다. 나누거나 줄이세요({len(text)}자): {text[:50]}…")
     if size > MAX_BODY:
         print(f"::warning::{name}: 본문이 깁니다({size}자). 결론과 리뷰에 필요한 내용만 남기세요.")
-    if (bad or problems) and name != "PR 본문":
+    if problems:
         print(f"::{level}::{name}: 이슈를 고친 뒤 이 검사를 Re-run 하세요.")
-    return enforced and bool(bad or problems)
+    return enforced and bool(problems)
 
 
 def issue_problems(title, body):
@@ -103,7 +103,8 @@ def test():
     assert not list(issue_problems("feat : [be] 로그인", task))
     assert len(list(issue_problems("로그인", "내용"))) == 2
     late, early = ENFORCED_FROM, "2026-12-26T23:59:59Z"
-    assert report("시험", late, "합니다") and not report("시험", early, "합니다") and not report("시험", late, "추가함")
+    assert not report("시험", late, "합니다")
+    assert report("시험", late, "", ["형식"]) and not report("시험", early, "", ["형식"])
     print(f"{len(ok) + len(ng) + 6}가지 모두 통과")
 
 
