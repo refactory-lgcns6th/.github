@@ -1,0 +1,19 @@
+name: 라벨 붙이기
+description: 이슈·PR 제목 맨 앞의 종류(feat, fix 등)와 이름이 같은 라벨을 붙임. 제목에서 종류를 바꾸면 라벨도 바꿈
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        LABELS: repos/${{ github.repository }}/issues/${{ github.event.issue.number || github.event.pull_request.number }}/labels
+        TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
+        OLD_TITLE: ${{ github.event.changes.title.from }}
+      run: |
+        kind='^(feat|fix|infra|docs|test|refactor|chore|style) : '
+        new='' old=''
+        if [[ $TITLE =~ $kind ]]; then new=${BASH_REMATCH[1]}; fi
+        if [[ $OLD_TITLE =~ $kind ]]; then old=${BASH_REMATCH[1]}; fi
+        # 이미 떼어 낸 라벨이면 404라서 넘어감
+        if [[ -n $old && $old != "$new" ]]; then gh api -X DELETE "$LABELS/$old" --silent || true; fi
+        if [[ -n $new ]]; then gh api "$LABELS" -f "labels[]=$new" --silent; fi
